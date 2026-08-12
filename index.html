@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yunus Dashboard</title>
+    <link rel="stylesheet" href="main.css?v=3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- ÜST BAŞLIK -->
+        <header class="top-header">
+            <div class="brand">
+                <i class="fa-solid fa-bolt brand-icon"></i>
+                <h2>YUNUS<span>PANEL</span></h2>
+            </div>
+            <div class="theme-picker">
+                <span class="theme-dot violet" onclick="changeTheme('#090d16')"></span>
+                <span class="theme-dot emerald" onclick="changeTheme('#041d1a')"></span>
+                <span class="theme-dot ocean" onclick="changeTheme('#061727')"></span>
+            </div>
+        </header>
+
+        <!-- MAIN GRID CONTAINER -->
+        <div class="grid-container">
+            
+            <!-- 1. SAAT VE DİNAMİK ARAMA -->
+            <div class="card glass-card clock-card">
+                <div class="clock-display" id="clock">00:00:00</div>
+                <div class="greeting-text" id="greeting">Hoş geldin!</div>
+                <div class="date-text" id="date">--</div>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Google'da ara..." onkeypress="if(event.key==='Enter') window.open('https://www.google.com/search?q=' + encodeURIComponent(this.value), '_blank')">
+                </div>
+            </div>
+
+            <!-- 2. GÜNLÜK ALIŞKANLIKLAR -->
+            <div class="card glass-card">
+                <h3><i class="fa-solid fa-fire text-orange"></i> Günlük Alışkanlıklar</h3>
+                <div class="habit-list">
+                    <label class="habit-item"><input type="checkbox" onchange="updateHabit()"> <span>Su İç (2 Litre)</span></label>
+                    <label class="habit-item"><input type="checkbox" onchange="updateHabit()"> <span>Kod / Proje Geliştirme</span></label>
+                    <label class="habit-item"><input type="checkbox" onchange="updateHabit()"> <span>Egzersiz / Spor</span></label>
+                    <label class="habit-item"><input type="checkbox" onchange="updateHabit()"> <span>Kitap Oku</span></label>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="habitProgress"></div>
+                </div>
+            </div>
+
+            <!-- 3. ODAK ZAMANLAYICI (POMODORO) -->
+            <div class="card glass-card text-center">
+                <h3><i class="fa-solid fa-stopwatch text-cyan"></i> Odak Zamanlayıcı</h3>
+                <div class="timer-display" id="timerDisplay">25:00</div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="startTimer()"><i class="fa-solid fa-play"></i> Başlat</button>
+                    <button class="btn btn-secondary" onclick="resetTimer()"><i class="fa-solid fa-rotate-left"></i> Sıfırla</button>
+                </div>
+            </div>
+
+            <!-- 4. HIZLI ERİŞİM MERKEZİ -->
+            <div class="card glass-card">
+                <h3><i class="fa-solid fa-compass text-purple"></i> Hızlı Erişim</h3>
+                <div class="quick-grid">
+                    <a href="https://google.com" target="_blank" class="quick-btn"><i class="fa-brands fa-google"></i> Google</a>
+                    <a href="https://youtube.com" target="_blank" class="quick-btn"><i class="fa-brands fa-youtube"></i> YouTube</a>
+                    <a href="https://github.com" target="_blank" class="quick-btn"><i class="fa-brands fa-github"></i> GitHub</a>
+                    <a href="https://codepen.io" target="_blank" class="quick-btn"><i class="fa-brands fa-codepen"></i> CodePen</a>
+                </div>
+            </div>
+
+            <!-- 5. HAVA DURUMU -->
+            <div class="card glass-card">
+                <h3><i class="fa-solid fa-cloud-sun text-yellow"></i> Erzurum Hava Durumu</h3>
+                <div class="weather-content">
+                    <i class="fa-solid fa-sun weather-main-icon"></i>
+                    <div>
+                        <div class="temp-text">16°C</div>
+                        <div class="weather-sub">Açık, Ferah Hava</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. AMBİYANS VE ODAK SESLERİ -->
+            <div class="card glass-card">
+                <h3><i class="fa-solid fa-headphones text-pink"></i> Odak Sesleri</h3>
+                <div class="sound-grid">
+                    <button class="sound-btn" onclick="playAudio('rain')"><i class="fa-solid fa-cloud-showers-heavy"></i> Yağmur Sesi</button>
+                    <button class="sound-btn" onclick="playAudio('lofi')"><i class="fa-solid fa-music"></i> Lofi</button>
+                </div>
+            </div>
+
+            <!-- 7. GÜNÜN MOTİVASYON KARTI -->
+            <div class="card glass-card">
+                <h3><i class="fa-solid fa-quote-left text-cyan"></i> Günün İlhamı</h3>
+                <blockquote class="quote-body">"Büyük işler birdenbire yapılmaz, küçük şeylerin bir araya getirilmesiyle oluşur."</blockquote>
+                <div class="quote-author">- Vincent van Gogh</div>
+            </div>
+
+            <!-- 8. CANLI PİYASA & KRİPTO (CANLI VERİ ENTEGRELİ) -->
+            <div class="card glass-card">
+                <h3><i class="fa-solid fa-chart-line text-emerald"></i> Piyasalar & Kripto</h3>
+                <div class="market-list">
+                    <div class="market-row"><span>USD / TRY</span> <strong class="val-green" id="usdVal">Yükleniyor...</strong></div>
+                    <div class="market-row"><span>EUR / TRY</span> <strong class="val-green" id="eurVal">Yükleniyor...</strong></div>
+                    <div class="market-row"><span>Bitcoin (BTC)</span> <strong class="val-gold" id="btcVal">Yükleniyor...</strong></div>
+                    <div class="market-row"><span>Ethereum (ETH)</span> <strong class="val-gold" id="ethVal">Yükleniyor...</strong></div>
+                </div>
+            </div>
+
+            <!-- 9. YAPILACAKLAR LİSTESİ -->
+            <div class="card glass-card">
+                <h3><i class="fa-solid fa-square-check text-purple"></i> Görev Göstergesi</h3>
+                <div class="input-inline">
+                    <input type="text" id="todoInput" placeholder="Yeni görev ekle..." onkeypress="if(event.key==='Enter') addTodo()">
+                    <button class="btn btn-primary" onclick="addTodo()">+</button>
+                </div>
+                <ul id="todoList" class="todo-ul"></ul>
+            </div>
+
+            <!-- 10. HIZLI NOT DEFTERİ -->
+            <div class="card glass-card">
+                <h3><i class="fa-solid fa-note-sticky text-yellow"></i> Akıllı Notlar</h3>
+                <textarea id="noteInput" placeholder="Aklına gelenleri buraya karala (otomatik kaydolur)..." oninput="localStorage.setItem('yunus_note_v3', this.value)"></textarea>
+            </div>
+
+            <!-- 11. SPOTIFY HIZLI BAĞLANTI -->
+            <div class="card glass-card spotify-card text-center">
+                <h3><i class="fa-brands fa-spotify text-green"></i> Spotify Müzik</h3>
+                <p class="spotify-desc">Çalma listeni veya favori parçalarını başlat:</p>
+                <a href="https://open.spotify.com" target="_blank" class="spotify-btn">
+                    <i class="fa-solid fa-play"></i> Spotify'ı Aç
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js?v=3"></script>
+</body>
+</html>
